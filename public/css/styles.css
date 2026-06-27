@@ -999,3 +999,12 @@ button:hover {
   background: rgba(255, 95, 110, 0.12);
   color: var(--danger);
 }
+
+
+.favicon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: text-bottom;
+  margin-right: 0.35rem;
+}

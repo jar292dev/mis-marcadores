@@ -21,3 +21,5 @@ db/*.sqlite-*
 Thumbs.db
 .vscode/
 .idea/
+
+public/favicons/
