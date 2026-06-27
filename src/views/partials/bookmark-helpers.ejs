@@ -1,0 +1,15 @@
+<%
+// bookmark-helpers.ejs — utilidades de presentación para URLs
+function truncate(str, n) {
+  if (!str) return '';
+  return str.length > n ? str.slice(0, n - 1) + '…' : str;
+}
+function domainOf(url) {
+  if (!url) return '';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch (e) {
+    return '';
+  }
+}
+%>

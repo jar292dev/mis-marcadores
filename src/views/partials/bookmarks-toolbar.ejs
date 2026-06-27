@@ -1,0 +1,17 @@
+<section class="bookmarks-toolbar">
+  <form action="/bookmarks/search" method="get" class="toolbar-search" id="bookmarks-search-form">
+    <select name="kind" aria-label="Tipo de búsqueda">
+      <option value="all" <%= filters.kind === 'all' ? 'selected' : '' %>>Ambas</option>
+      <option value="bookmarks" <%= filters.kind === 'bookmarks' ? 'selected' : '' %>>Marcadores</option>
+      <option value="folders" <%= filters.kind === 'folders' ? 'selected' : '' %>>Carpetas</option>
+    </select>
+    <input type="search" name="q" value="<%= filters.q || '' %>" placeholder="Buscar por título, URL, tags o descripción…" aria-label="Buscar" />
+    <button type="submit" class="btn">Buscar</button>
+    <input type="hidden" name="folder_id" value="<%= filters.folder_id ?? '' %>" />
+    <input type="hidden" name="page" value="1" />
+  </form>
+  <div class="toolbar-actions">
+    <button type="button" class="btn" data-open-folder-modal="new" data-parent-id="<%= filters.folder_id ?? '' %>">+ Carpeta</button>
+    <button type="button" class="btn primary" data-open-bookmark-modal="new" data-folder-id="<%= filters.folder_id ?? '' %>">+ Marcador</button>
+  </div>
+</section>

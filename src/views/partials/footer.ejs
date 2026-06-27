@@ -1,0 +1,7 @@
+</main>
+<script src="/js/app.js" defer></script>
+<% if (typeof pageScripts !== 'undefined') { %><% pageScripts.forEach(function(s){ %>
+<script src="<%= s %>" defer></script>
+<% }) } %>
+</body>
+</html>

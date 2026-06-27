@@ -1,0 +1,30 @@
+<header class="navbar">
+  <a class="navbar-brand" href="/"><%= appName %></a>
+  <nav class="navbar-menu">
+    <a href="/" class="nav-item">Home</a>
+    <a href="/bookmarks" class="nav-item">Marcadores</a>
+    <a href="/notes" class="nav-item">Notas</a>
+  </nav>
+  <div class="navbar-right">
+    <% if (profile) { %>
+      <div class="dropdown" data-dropdown>
+        <button type="button" class="dropdown-trigger" data-dropdown-toggle aria-haspopup="true" aria-expanded="false">
+          <span class="dropdown-lock"><%= profile.protected ? '🔒' : '🔓' %></span>
+          <span class="dropdown-name"><%= profile.name %></span>
+          <span class="dropdown-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <a href="/profiles/<%= profile.id %>/settings" class="dropdown-item" role="menuitem">⚙️ Configurar perfil</a>
+          <a href="/profiles" class="dropdown-item" role="menuitem">🔁 Cambiar de perfil</a>
+          <% if (profile.protected && typeof profileUnlocked !== 'undefined' && profileUnlocked) { %>
+            <form action="/profiles/<%= profile.id %>/lock" method="post">
+              <button type="submit" class="dropdown-item danger" role="menuitem">🔒 Bloquear</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    <% } else { %>
+      <a href="/profiles" class="nav-item">Perfiles</a>
+    <% } %>
+  </div>
+</header>

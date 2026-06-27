@@ -1,0 +1,42 @@
+<div id="bookmark-modal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookmark-modal-title">
+    <header class="modal-header">
+      <h2 id="bookmark-modal-title">Marcador</h2>
+      <button type="button" class="modal-close" data-close-bookmark-modal aria-label="Cerrar">×</button>
+    </header>
+    <form id="bookmark-form" class="modal-body">
+      <input type="hidden" id="bookmark-id" name="id" />
+      <input type="hidden" id="bookmark-folder-id" name="folder_id" />
+      <label>
+        <span>Título</span>
+        <input type="text" id="bookmark-title" name="title" required maxlength="120" />
+      </label>
+      <label>
+        <span>URL</span>
+        <input type="url" id="bookmark-url" name="url" required maxlength="2048" />
+      </label>
+      <label>
+        <span>Descripción</span>
+        <textarea id="bookmark-description" name="description" maxlength="2000"></textarea>
+      </label>
+      <label>
+        <span>Carpeta</span>
+        <select id="bookmark-folder-select" name="folder_id_select">
+          <option value="">Sin carpeta</option>
+        </select>
+      </label>
+      <label>
+        <span>Tags (separados por coma)</span>
+        <input type="text" id="bookmark-tags" name="tags" />
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="bookmark-quick" name="is_quick" value="true" />
+        Acceso rápido
+      </label>
+      <footer class="modal-footer">
+        <button type="submit" class="btn primary">Guardar</button>
+        <button type="button" class="btn" data-close-bookmark-modal>Cancelar</button>
+      </footer>
+    </form>
+  </div>
+</div>

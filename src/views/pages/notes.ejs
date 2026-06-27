@@ -1,0 +1,58 @@
+<%- include('../partials/header', { pageTitle: 'Notas', breadcrumbs: [{ label: 'Notas' }] }) %>
+
+<section class="notes-toolbar">
+  <button type="button" class="btn primary" data-open-note-modal="new">+ Nueva nota</button>
+  <form action="/notes" method="get" class="inline-form">
+    <input type="search" name="q" value="<%= q %>" placeholder="Buscar notas…" />
+    <button type="submit">Buscar</button>
+  </form>
+</section>
+
+<section class="notes-list">
+  <% if (notes && notes.length) { %>
+    <ul class="notes-grid">
+      <% notes.forEach(function(n){ %>
+        <li class="card note-card" data-note-id="<%= n.id %>">
+          <h3 class="card-title"><%= n.title %></h3>
+          <p class="note-body"><%- n.body.length > 200 ? n.body.slice(0,200) + '…' : n.body %></p>
+          <span class="muted">Actualizado <%= n.updated_at %></span>
+          <div class="card-actions">
+            <button type="button" class="link-btn" data-open-note-modal="<%= n.id %>">Editar</button>
+            <form action="/notes/<%= n.id %>/delete" method="post" onsubmit="return confirm('¿Borrar nota?')">
+              <button type="submit" class="link-btn danger">Borrar</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="muted">Sin notas. Crea la primera con el botón de arriba.</p>
+  <% } %>
+</section>
+
+<!-- Modal de edición (vacío, poblado por JS) -->
+<div id="note-modal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <header class="modal-header">
+      <h2 id="note-modal-title">Nota</h2>
+      <button type="button" class="modal-close" data-close-note-modal aria-label="Cerrar">×</button>
+    </header>
+    <form id="note-form" class="modal-body">
+      <input type="hidden" id="note-id" name="id" />
+      <label>
+        <span>Título</span>
+        <input type="text" id="note-title" name="title" required maxlength="120" />
+      </label>
+      <label>
+        <span>Contenido</span>
+        <textarea id="note-body" name="body" rows="10" maxlength="10000"></textarea>
+      </label>
+      <footer class="modal-footer">
+        <button type="submit" class="btn primary">Guardar</button>
+        <button type="button" class="btn" data-close-note-modal>Cancelar</button>
+      </footer>
+    </form>
+  </div>
+</div>
+<% pageScripts = ['/js/notes.js'] %>
+<%- include('../partials/footer') %>

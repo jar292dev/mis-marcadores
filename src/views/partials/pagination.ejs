@@ -1,0 +1,36 @@
+<% if (typeof pagination !== 'undefined' && pagination && pagination.total > 0) { %>
+<nav class="pagination" aria-label="Paginación">
+  <span class="pagination-info muted">Mostrando <%= pagination.from %>–<%= pagination.to %> de <%= pagination.total %></span>
+  <div class="pagination-controls">
+    <% const baseParams = (function(){ const p = new URLSearchParams(); for (const k in filters) { if (filters[k] !== '' && filters[k] !== undefined && filters[k] !== null) p.set(k, filters[k]); } return p; })(); %>
+    <% const pageUrl = (page) => { const p = new URLSearchParams(baseParams.toString()); p.set('page', page); p.set('pageSize', pagination.pageSize); return '?' + p.toString(); }; %>
+    <a class="page-btn<%= !pagination.hasPrev ? ' disabled' : '' %>" href="<%= pagination.hasPrev ? pageUrl(1) : '#' %>" title="Primera">«</a>
+    <a class="page-btn<%= !pagination.hasPrev ? ' disabled' : '' %>" href="<%= pagination.hasPrev ? pageUrl(pagination.page - 1) : '#' %>" title="Anterior">‹</a>
+    <%
+      const tp = pagination.totalPages;
+      let start = Math.max(1, pagination.page - 2);
+      let end = Math.min(tp, start + 4);
+      start = Math.max(1, end - 4);
+    %>
+    <% for (let i = start; i <= end; i++) { %>
+      <a class="page-btn<%= i === pagination.page ? ' current' : '' %>" href="<%= pageUrl(i) %>"><%= i %></a>
+    <% } %>
+    <a class="page-btn<%= !pagination.hasNext ? ' disabled' : '' %>" href="<%= pagination.hasNext ? pageUrl(pagination.page + 1) : '#' %>" title="Siguiente">›</a>
+    <a class="page-btn<%= !pagination.hasNext ? ' disabled' : '' %>" href="<%= pagination.hasNext ? pageUrl(tp) : '#' %>" title="Última">»</a>
+  </div>
+  <form class="page-size-form" method="get">
+    <% for (const k in filters) { if (filters[k] !== '' && filters[k] !== undefined && filters[k] !== null) { %>
+      <input type="hidden" name="<%= k %>" value="<%= filters[k] %>" />
+    <% } } %>
+    <input type="hidden" name="page" value="1" />
+    <label class="page-size-label muted">
+      Filas
+      <select name="pageSize" onchange="this.form.submit()">
+        <% [20, 50, 100].forEach(function(n){ %>
+          <option value="<%= n %>" <%= n === pagination.pageSize ? 'selected' : '' %>><%= n %></option>
+        <% }) %>
+      </select>
+    </label>
+  </form>
+</nav>
+<% } %>

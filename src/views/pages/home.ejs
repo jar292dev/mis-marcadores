@@ -1,0 +1,32 @@
+<%- include('../partials/header', { pageTitle: 'Home' }) %>
+
+<section class="searchbar">
+  <form action="/bookmarks/search" method="get" class="search-form">
+    <input type="search" name="q" placeholder="Buscar marcadores…" autocomplete="off" />
+    <button type="submit">Buscar</button>
+  </form>
+</section>
+
+<section class="quick">
+  <h2>Acceso rápido</h2>
+  <% if (quick && quick.length) { %>
+    <ul class="quick-grid">
+      <% quick.forEach(function(b){ %>
+        <li class="quick-card">
+          <a href="<%= b.url %>" target="_blank" rel="noopener noreferrer">
+            <% if (b.favicon) { %>
+              <img src="<%= b.favicon %>" alt="" class="favicon" loading="lazy" onerror="this.style.display='none'" />
+            <% } else { %>
+              <span class="favicon favicon-ph">🔗</span>
+            <% } %>
+            <span class="quick-title"><%= b.title %></span>
+            <span class="quick-url"><%= b.url %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="muted">No hay marcadores de acceso rápido. Marca alguno en la vista de Marcadores.</p>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

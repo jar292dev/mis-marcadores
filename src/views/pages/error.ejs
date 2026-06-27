@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Error <%= statusCode %> · <%= appName %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="error-screen">
+  <div class="error-card">
+    <h1><%= statusCode %></h1>
+    <p><%= message %></p>
+    <a href="/" class="link-btn">← Volver al inicio</a>
+  </div>
+</body>
+</html>

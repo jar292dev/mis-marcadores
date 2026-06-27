@@ -1,0 +1,49 @@
+<%- include('../partials/header', { pageTitle: 'Configuración de perfil' }) %>
+
+<h1>Configuración de perfil</h1>
+
+<section class="settings-block">
+  <h2>Datos</h2>
+  <form action="/profiles/<%= profile.id %>" method="post" class="inline-form">
+    <label>
+      <span>Nombre</span>
+      <input type="text" name="name" value="<%= profile.name %>" required />
+    </label>
+    <button type="submit">Guardar</button>
+  </form>
+</section>
+
+<section class="settings-block">
+  <h2>Clave de acceso</h2>
+  <% if (profile.protected) { %>
+    <form action="/profiles/<%= profile.id %>/remove-password" method="post" class="inline-form">
+      <button type="submit" class="link-btn danger">Quitar clave</button>
+    </form>
+    <form action="/profiles/<%= profile.id %>/password" method="post" class="inline-form">
+      <input type="password" name="password" placeholder="Nueva clave" required />
+      <button type="submit">Cambiar clave</button>
+    </form>
+  <% } else { %>
+    <form action="/profiles/<%= profile.id %>/password" method="post" class="inline-form">
+      <input type="password" name="password" placeholder="Establecer clave" required />
+      <button type="submit">Proteger perfil</button>
+    </form>
+  <% } %>
+</section>
+
+<section class="settings-block">
+  <h2>Perfil</h2>
+  <form action="/profiles/<%= profile.id %>/select" method="post">
+    <button type="submit" class="btn primary">Seleccionar</button>
+  </form>
+</section>
+
+<section class="settings-block danger-zone">
+  <h2>Zona de peligro</h2>
+  <form action="/profiles/<%= profile.id %>/delete" method="post" onsubmit="return confirm('¿Borrar perfil y TODOS sus marcadores, carpetas y notas? Esta acción no se puede deshacer.')">
+    <button type="submit" class="btn danger">Borrar perfil</button>
+  </form>
+</section>
+
+<p><a href="/profiles" class="link-btn">← Volver</a></p>
+<%- include('../partials/footer') %>

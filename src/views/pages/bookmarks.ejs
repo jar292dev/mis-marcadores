@@ -1,0 +1,109 @@
+<%
+function truncate(str, n) {
+  if (!str) return '';
+  return str.length > n ? str.slice(0, n - 1) + '…' : str;
+}
+function domainOf(url) {
+  if (!url) return '';
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+}
+%>
+<%- include('../partials/header', { pageTitle: 'Marcadores' }) %>
+<%- include('../partials/bookmarks-toolbar', { filters }) %>
+
+<% if (typeof currentFolder !== 'undefined' && currentFolder && currentFolder.description) { %>
+  <p class="muted folder-desc"><%= currentFolder.description %></p>
+<% } %>
+
+<% if (typeof parentLockedBanner !== 'undefined' && parentLockedBanner) { %>
+  <p class="locked-banner" role="status">Sesión bloqueada. Introduce la clave para volver al perfil.</p>
+<% } %>
+
+<section class="folders-list">
+  <h2>Carpetas</h2>
+  <% if (folders && folders.length) { %>
+    <ul class="grid">
+      <% folders.forEach(function(f){ %>
+        <li class="card folder-card">
+          <a href="/bookmarks?folder_id=<%= f.id %>" class="card-title"><%= f.name %></a>
+          <% if (f.description) { %><p class="muted"><%= f.description %></p><% } %>
+          <% if (f.tags && f.tags.length) { %>
+            <div class="tags"><% f.tags.forEach(function(t){ %><span class="tag"><%= t %></span><% }) %></div>
+          <% } %>
+          <div class="card-actions">
+            <button type="button" class="link-btn" data-open-folder-modal="<%= f.id %>">Editar</button>
+            <form action="/bookmarks/folders/<%= f.id %>/delete" method="post" onsubmit="return confirm('¿Borrar carpeta y su contenido?')">
+              <button type="submit" class="link-btn danger">Borrar</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="muted">Sin carpetas en este nivel.</p>
+  <% } %>
+</section>
+
+<section class="bookmarks-list">
+  <h2>Marcadores</h2>
+  <% if (bookmarks && bookmarks.length) { %>
+    <div class="table-wrap">
+      <table class="bookmarks-table">
+        <thead>
+          <tr>
+            <th class="col-fav"></th>
+            <th>Título</th>
+            <th>URL</th>
+            <th>Dominio</th>
+            <th>Tags</th>
+            <th class="col-quick">Quick</th>
+            <th class="col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookmarks.forEach(function(b){ %>
+            <tr>
+              <td class="col-fav">
+                <% if (b.favicon) { %>
+                  <img src="<%= b.favicon %>" alt="" class="favicon" loading="lazy" onerror="this.classList.add('broken')" />
+                <% } else { %>
+                  <span class="favicon favicon-ph">🔗</span>
+                <% } %>
+              </td>
+              <td class="col-title">
+                <a href="<%= b.url %>" target="_blank" rel="noopener noreferrer" title="<%= b.title %>"><%= b.title %></a>
+                <% if (b.description) { %><div class="row-desc muted"><%= b.description %></div><% } %>
+              </td>
+              <td class="col-url"><a href="<%= b.url %>" target="_blank" rel="noopener noreferrer" title="<%= b.url %>"><%= truncate(b.url, 40) %></a></td>
+              <td class="col-domain"><%= domainOf(b.url) %></td>
+              <td class="col-tags">
+                <% if (b.tags && b.tags.length) { %>
+                  <div class="tags"><% b.tags.forEach(function(t){ %><span class="tag"><%= t %></span><% }) %></div>
+                <% } %>
+              </td>
+              <td class="col-quick">
+                <form action="/bookmarks/<%= b.id %>/toggle-quick" method="post">
+                  <button type="submit" class="quick-star<%= b.is_quick ? ' on' : '' %>" title="<%= b.is_quick ? 'Quitar acceso rápido' : 'Marcar acceso rápido' %>" aria-label="Acceso rápido">★</button>
+                </form>
+              </td>
+              <td class="col-actions">
+                <button type="button" class="link-btn" data-open-bookmark-modal="<%= b.id %>">Editar</button>
+                <form action="/bookmarks/<%= b.id %>/delete" method="post" onsubmit="return confirm('¿Borrar marcador?')" class="inline-form">
+                  <button type="submit" class="link-btn danger">Borrar</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <%- include('../partials/pagination', { pagination, filters }) %>
+  <% } else { %>
+    <p class="muted">Sin marcadores en este nivel.</p>
+  <% } %>
+</section>
+
+<%- include('../partials/folder-modal') %>
+<%- include('../partials/bookmark-modal') %>
+<% pageScripts = ['/js/bookmarks.js'] %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,32 @@
+<div id="folder-modal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+    <header class="modal-header">
+      <h2 id="folder-modal-title">Carpeta</h2>
+      <button type="button" class="modal-close" data-close-folder-modal aria-label="Cerrar">×</button>
+    </header>
+    <form id="folder-form" class="modal-body">
+      <input type="hidden" id="folder-id" name="id" />
+      <input type="hidden" id="folder-parent" name="parent_id" />
+      <label>
+        <span>Nombre</span>
+        <input type="text" id="folder-name" name="name" required maxlength="80" />
+      </label>
+      <label>
+        <span>Descripción</span>
+        <textarea id="folder-description" name="description" maxlength="500"></textarea>
+      </label>
+      <label>
+        <span>Color (opcional)</span>
+        <input type="text" id="folder-color" name="color" maxlength="20" />
+      </label>
+      <label>
+        <span>Tags (separados por coma)</span>
+        <input type="text" id="folder-tags" name="tags" />
+      </label>
+      <footer class="modal-footer">
+        <button type="submit" class="btn primary">Guardar</button>
+        <button type="button" class="btn" data-close-folder-modal>Cancelar</button>
+      </footer>
+    </form>
+  </div>
+</div>
